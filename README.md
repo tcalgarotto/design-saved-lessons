@@ -1,7 +1,8 @@
 # design-saved-lessons
 
 Skill para o [Codex](https://developers.openai.com/codex) com lições de **UI/UX, motion, dataviz e anti-visual-genérico-de-IA**,
-destiladas dos 33 posts da coleção Design (30 com ensinamentos aproveitáveis) salvos no Instagram de @thalescalgarotto.
+destiladas dos 33 posts da coleção Design (30 com ensinamentos aproveitáveis) salvos no Instagram de @thalescalgarotto,
+mais 1 post de performance de CSS incorporado a pedido dele.
 
 ## Instalar
 
@@ -20,7 +21,9 @@ ou chame `$design-saved-lessons`.
 
 ## Estrutura
 
-- `SKILL.md` — síntese acionável por tema + checklist de revisão.
+- `SKILL.md` — síntese acionável por tema + checklist de revisão. Inclui a seção
+  "Prioridades do Thales para o site": microtransições nomeadas, navegação sem
+  "cara de IA", ações de tabela "3 ícones + 1 menu" e performance de CSS.
 - `references/fontes-e-licoes.md` — lições post a post, com link para cada fonte.
 
 Alegações dos posts originais (preços, benchmarks, limites) estão marcadas

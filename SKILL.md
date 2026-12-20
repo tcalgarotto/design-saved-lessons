@@ -9,7 +9,8 @@ metadata:
 
 Aplique estas lições ao projetar, codar, revisar ou redesenhar interfaces.
 Elas foram destiladas dos 33 posts da coleção **Design** dos salvos do
-Instagram de @thalescalgarotto (30 com ensinamentos aproveitáveis).
+Instagram de @thalescalgarotto (30 com ensinamentos aproveitáveis), mais
+1 post de performance de CSS incorporado a pedido dele em 2026-12-20.
 O detalhamento por post, com fontes, está em
 [references/fontes-e-licoes.md](references/fontes-e-licoes.md) — consulte-o
 quando precisar do porquê, de números ou de exemplos de uma regra.
@@ -31,6 +32,143 @@ quando precisar do porquê, de números ou de exemplos de uma regra.
    adote **uma** linguagem coerente e não misture vários kits na mesma tela.
    Verifique licença, manutenção e peso antes de adicionar dependência.
 5. **Revise com o checklist final** desta skill antes de entregar.
+
+## Prioridades do Thales para o site (regras que vencem)
+
+Em 2026-12-20 o Thales apontou cinco posts como os **principais conceitos
+de melhoria que ele quer aplicar no site dele**. Quando houver conflito de
+prioridade, estas regras vêm antes das demais seções: toda tela nova ou
+redesenhada deve ser auditada contra elas, e o que não for aplicado deve
+ser justificado (não simplesmente esquecido).
+
+### 1. Microtransições nomeadas, não animação genérica
+
+Fontes: @jorgedaweb, partes 1 e 2
+([parte 1](https://www.instagram.com/reel/DhBkty8hMb9/),
+[parte 2](https://www.instagram.com/reel/DhEIbF3B7s2/)).
+Princípio dos posts: movimento dá vida à tela, o detalhe diferencia o
+produto, e **a IA não cria essas transições se você não pedir cada uma
+explicitamente**. Portanto: ao implementar ou pedir UI, nomeie a transição
+de cada elemento interativo; "adicione animações" não é especificação.
+
+Catálogo obrigatório de referência (escolha pelo gatilho, não decore tudo):
+
+- **Troca de estado/tema:** modo escuro que se espalha a partir do botão;
+  toggle elástico que estica; indicador de aba que desliza entre opções;
+  blur leve na troca de ícone.
+- **Feedback de ação:** check que se desenha; like com preenchimento
+  líquido; botão ímã atraído pelo cursor; segurar para confirmar ação
+  destrutiva, com progresso visível (nunca clique único para apagar).
+- **Números e texto:** contador que gira até o valor final; texto que
+  decifra (scramble → texto) em títulos de destaque.
+- **Listas e cards:** arrastar que levanta (escala + sombra, lista abre
+  espaço); swipe que revela ações; apagar que fecha o buraco animando os
+  itens seguintes; pilha de notificações que expande.
+- **Mídia e carrosséis:** fotos em leque no hover; carrossel com
+  profundidade (laterais menores e borrados, central nítido).
+- **Carregamento e progresso:** skeleton/entrada suave em vez de tela
+  vazia; botão da ação que vira a barra de progresso; progresso que
+  acompanha a rolagem/leitura.
+- **Origem espacial:** menu que nasce do botão que o abriu; busca que
+  expande suave a partir do ícone.
+
+Regras de aceite: duração < 300 ms com easing (nunca linear); animação
+interrompível; respeitar `prefers-reduced-motion` com alternativa sem
+movimento; elemento de uso frequente recebe menos animação, não mais;
+nenhuma transição pode atrasar a ação principal nem custar conversão.
+Se a tela tem elemento interativo sem transição nomeada, isso é pendência,
+não detalhe opcional.
+
+### 2. Navegação sem "cara de IA"
+
+Fonte: @oluan.cstr
+([reel](https://www.instagram.com/reel/DhF-grStUlc/)).
+Anti-padrão: barra inferior genérica com 5 ícones rotulados
+(Home/Explore/Add/Alerts/Profile) sem nenhum comportamento — é o visual
+que denuncia app/site gerado por IA. A navegação principal deve ter
+comportamento desenhado, escolhendo deste repertório o que couber no
+contexto (web responsiva ou app):
+
+- barra que encolhe ao rolar para baixo e volta ao rolar para cima,
+  devolvendo espaço ao conteúdo;
+- barra flutuante em pílula, descolada das bordas, com o marcador
+  deslizando até a aba ativa;
+- botão central de ação que cresce e expande virando menu de ações, em
+  vez de ser só um "adicionar";
+- swipe horizontal para trocar de aba/seção;
+- ícones animados ao toque, com feedback imediato;
+- busca na parte de baixo da tela, na zona do dedão, no mobile;
+- menu lateral que empurra a tela (push) mantendo contexto, em vez de só
+  sobrepor;
+- toque longo numa aba abre atalhos daquela seção;
+- título grande que colapsa ao rolar;
+- gesto de voltar (swipe back) a partir de qualquer parte da tela.
+
+Regra de aceite: descreva o comportamento da navegação em uma frase por
+item escolhido antes de codar. Se a descrição for "barra com ícones",
+está genérico demais — volte e escolha comportamentos nomeados.
+
+### 3. Ações de tabela: 3 ícones + 1 menu
+
+Fonte: @reui_io
+([reel](https://www.instagram.com/reel/DhHU-yZF1kz/)).
+Anti-padrão: muitos botões rotulados em cada linha (no exemplo, 8: ver,
+editar, excluir, enviar e-mail, copiar e-mail, exportar, mudar status,
+arquivar) — cada rótulo exige leitura, ocupa largura e empurra as outras
+colunas para fora da tela. Oito ícones visíveis também são demais.
+
+Regra: visíveis só as **3 ações principais e mais frequentes** da linha,
+como ícones familiares reconhecíveis de relance (no exemplo: ver, editar,
+excluir); todas as secundárias vão para o menu overflow "…". Todo ícone
+com tooltip nomeando a ação no hover — verifique cada tooltip
+visualmente. Coluna de ações fixada (pinned) como última coluna, sempre
+acessível mesmo com rolagem horizontal. Isso cria hierarquia sem perder
+nenhuma ação. Vale para qualquer lista densa com ações por item, não só
+tabelas formais.
+
+### 4. Performance de CSS: estilo fora do caminho de renderização
+
+Fonte: @greatfrontend, caso GitHub/Primer
+([post](https://www.instagram.com/p/DhA1H5QRW6i/)) — post que estava na
+coleção Programação e foi incorporado aqui a pedido do Thales.
+CSS-in-JS (ex.: styled-components) gera e injeta estilos em runtime
+durante a renderização; com muitos componentes, isso encarece
+carregamento, renderização no servidor e atualização de estilos. CSS
+Modules mantém o estilo ao lado do componente sem geração em runtime: o
+trabalho sai do JavaScript e vai para o CSS entregue. Resultado alegado
+pelo post a partir de dados do GitHub: páginas do Primer com CSS Modules
+renderizaram no servidor 55% mais rápido e inicializaram componentes 25%
+mais rápido que com styled-components; enviar mais CSS deixou a página
+mais rápida porque o custo estava no JS durante o render.
+
+Regras de aplicação:
+
+- **Diagnóstico antes de migrar:** faça profiling da página lenta e meça
+  quanto do tempo de renderização é estilização; só migre se esse custo
+  for relevante. Não troque a estratégia de CSS por moda.
+- **Sem vencedor universal:** a escolha depende de quantidade de
+  componentes, onde renderiza (servidor/cliente), necessidade de runtime
+  (temas dinâmicos) e custo de migração. Conheça as alternativas
+  (CSS Modules, BEM, utility-first) e justifique a escolha.
+- **Migração segura:** feature flag, testes visuais e rollout gradual
+  (time → staff → todos), como no método citado; remover props de estilo
+  inline (`sx`) fez parte do ganho relatado.
+- Design bonito que renderiza devagar falha na regra: performance de
+  estilo é parte do design, e entra na revisão de toda tela pesada em
+  componentes.
+
+### Como auditar uma tela contra as prioridades
+
+1. Liste os elementos interativos e a transição nomeada de cada um
+   (item 1). Sem nome = pendência.
+2. Descreva o comportamento da navegação (item 2). "Barra com ícones" =
+   reprova.
+3. Conte ações visíveis por linha/item (item 3). Mais de 3 + overflow =
+   reprova; confira tooltips e coluna fixada.
+4. Meça onde o tempo de renderização vai (item 4). Estilização em
+   runtime relevante sem justificativa = pendência.
+5. Reporte o que foi aplicado, o que ficou de fora e por quê — nunca
+   entregue a tela como pronta escondendo um item não aplicado.
 
 ## Leis de UX (aplicar sempre)
 
@@ -258,6 +396,9 @@ Honestidade primeiro — o gráfico sênior não deixa o dado mentir:
 
 Antes de entregar qualquer tela, responda:
 
+0. A tela passa na auditoria das **Prioridades do Thales** (microtransições
+   nomeadas, navegação sem cara de IA, 3 ícones + overflow, performance
+   de CSS)? O que ficou de fora está justificado?
 1. A ação principal é óbvia, grande e está onde a mão/olho espera?
 2. Quantas opções competem na tela? Dá para reduzir/agrupar (Hick)?
 3. O destaque visual está só no que importa (Von Restorff)?

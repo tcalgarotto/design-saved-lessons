@@ -1,6 +1,6 @@
 # Fontes e lições por post
 
-Destilado dos 33 posts da coleção **Design** dos salvos do Instagram de @thalescalgarotto (organizada em 2026-12-20). 
+Destilado dos 33 posts da coleção **Design** dos salvos do Instagram de @thalescalgarotto (organizada em 2026-12-20), mais 1 post incorporado a pedido dele (marcado no fim). 
 30 posts tinham ensinamentos aproveitáveis; 3 eram só vitrine/meme e estão marcados como tal. 
 Resumos com palavras próprias; os links levam aos posts originais.
 
@@ -384,3 +384,14 @@ Resumos com palavras próprias; os links levam aos posts originais.
   - Mantenha espaçamentos generosos (letter-spacing e respiro entre elementos) para dar ar às letras e garantir leitura fluida — luxo também é espaço em branco.
   - Fontes mostradas na lista do post como repertório desse estilo: Great Vibes, Baskerville Display, Cinzel, Parisienne, Droid Serif, Merriweather, Sacramento e Allura (serifadas clássicas e scripts elegantes para títulos/assinaturas).
   - Anti-padrão: apertar o espaçamento ou misturar fontes do mesmo caráter sem contraste; sem contraste tradição × modernidade, o efeito premium some.
+
+## @greatfrontend — GitHub: sair do CSS-in-JS para CSS Modules (incorporado a pedido do Thales)
+- Fonte: https://www.instagram.com/p/DhA1H5QRW6i/
+- Nota: este post estava na coleção Programação; entrou nesta skill em 2026-12-20 porque o Thales o apontou como um dos principais conceitos de melhoria para o site dele.
+- Ensinamentos:
+  - CSS-in-JS (ex.: styled-components) gera e injeta estilos em runtime durante a renderização; com muitos componentes, isso encarece carregamento, renderização no servidor e atualização de estilos. Vantagens que ele dava: suporte a TypeScript e estilos colocados junto ao componente.
+  - CSS Modules mantém o estilo ao lado do componente, mas sem geração em runtime: o trabalho de estilização sai do JavaScript e vai para o CSS entregue.
+  - Resultado alegado pelo post a partir de dados do GitHub: nas páginas do Primer, CSS Modules renderizaram no servidor 55% mais rápido e inicializaram componentes 25% mais rápido que styled-components; ganhos adicionais vieram de remover props `sx`. Enviar mais CSS deixou a página mais rápida porque o custo estava no JS durante o render.
+  - Diagnóstico antes de migrar: faça profiling da página lenta e meça quanto do tempo de renderização é estilização; só migre se esse custo for relevante.
+  - Método de migração citado: feature flag, testes visuais e rollout gradual (time → staff → todos); no caso relatado, rodízio de 8 engenheiros ao longo de 6 meses.
+  - Não há vencedor universal: a escolha entre CSS Modules e CSS-in-JS depende de quantidade de componentes, onde renderiza (servidor/cliente), necessidade de runtime (temas dinâmicos etc.) e custo de migração. Alternativas a conhecer: BEM e utility-first.
